@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Namma Karwar — Uttara Kannada Travel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#06121a; --card:#0b1b26; --muted:#9fb3bf; --accent:#2dd4bf; --glass: rgba(255,255,255,0.03);
+      --accent-2:#06b6d4; --max:1200px; --radius:12px; --soft:#12232b;
+      --glass-2: rgba(255,255,255,0.02);
+      color-scheme: dark;
+      font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:radial-gradient(1200px 400px at 10% 10%, rgba(3,37,56,0.6), transparent), linear-gradient(180deg,#071226 0%, #021018 100%);color:#e6f3f5}
+    a{color:var(--accent);text-decoration:none}
+    header{position:sticky;top:0;z-index:80;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));backdrop-filter: blur(6px);border-bottom:1px solid rgba(255,255,255,0.03)}
+    .nav{max-width:var(--max);margin:0 auto;display:flex;align-items:center;gap:16px;padding:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;font-weight:800;color:#021226}
+    nav{margin-left:auto;display:flex;gap:8px;align-items:center}
+    nav a{padding:8px 12px;border-radius:10px;color:var(--muted);font-weight:600}
+    nav a.active{background:linear-gradient(90deg, rgba(45,212,191,0.09), rgba(6,182,212,0.03));color:var(--accent)}
+    .container{max-width:var(--max);margin:28px auto;padding:0 20px}
+
+    /* hero */
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:26px;border-radius:14px;box-shadow:0 10px 30px rgba(2,6,23,0.7)}
+    .hero h1{margin:0;font-size:36px;line-height:1.02}
+    .hero p{color:var(--muted);margin-top:10px}
+    .cta{margin-top:18px}
+
+    /* featured */
+    .featured-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+    .card{background:var(--card);border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.02)}
+    .card img{width:100%;height:180px;object-fit:cover;display:block}
+    .card .card-body{padding:14px}
+    .meta{color:var(--muted);font-size:13px}
+
+    /* sections */
+    section.h-title{margin-top:28px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:12px}
+
+    /* gallery lightbox */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .gallery img{width:100%;height:120px;object-fit:cover;border-radius:8px;cursor:pointer;transition:transform .2s}
+    .gallery img:hover{transform:scale(1.03)}
+    .lightbox{position:fixed;inset:0;background:rgba(2,6,23,0.8);display:none;align-items:center;justify-content:center;z-index:200}
+    .lightbox img{max-width:90%;max-height:80%;border-radius:10px}
+
+    /* guides */
+    .guide{display:flex;gap:12px;align-items:center}
+    .guide img{width:80px;height:80px;border-radius:10px;object-fit:cover}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;background:var(--accent);color:#012; font-weight:700}
+
+    /* map cards */
+    .map-frame{width:100%;height:300px;border:0;border-radius:10px}
+
+    /* search & filter */
+    .searchbar{display:flex;gap:8px}
+    .searchbar input{flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+
+    /* post list */
+    .posts-list .post{display:flex;gap:14px;align-items:flex-start}
+    .posts-list .post img{width:140px;height:90px;object-fit:cover}
+
+    footer{margin-top:36px;padding:24px;border-top:1px solid rgba(255,255,255,0.02);color:var(--muted)}
+
+    /* responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .hero-card{order:2}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:520px){
+      .gallery{grid-template-columns:1fr}
+      .card img{height:140px}
+      .hero h1{font-size:26px}
+    }
+
+    /* small helpers */
+    .muted{color:var(--muted)}
+    .center{display:grid;place-items:center}
+    .pill{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.02);font-weight:600}
+
+    /* animations */
+    .fadein{animation:fade .6s ease both}
+    @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="logo">NK</div>
+        <div>
+          <div style="font-weight:700">Namma Karwar</div>
+          <div class="muted" style="font-size:12px">Uttara Kannada — Explore Karwar & Beyond</div>
+        </div>
+      </div>
+      <nav id="mainNav"></nav>
+    </div>
+  </header>
+
+  <main class="container" id="app"></main>
+
+  <div id="lightbox" class="lightbox" onclick="closeLightbox(event)"><img id="lightboxImg" src=""></div>
+
+  <footer class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
+      <div>
+        <strong>Namma Karwar</strong>
+        <div class="muted">Showcasing the best of Karwar & Uttara Kannada</div>
+      </div>
+      <div class="muted">© 2025 Namma Karwar • Built with ❤️</div>
+    </div>
+  </footer>
+
+<script>
+// --- Data store (local demo) ---
+const DB = {
+  posts: [
+    {id:1,title:'Sunset at Karwar Beach',author:'Suresh',date:'2025-10-05',excerpt:'Golden skies and calm waters at Karwar Beach.',content:'Karwar beach is a peaceful stretch...',image:'kar.jpg',tags:['beach','sunset'],dest: 'Karwar'},
+    {id:2,title:'Temple and Tide — Murudeshwar',author:'Anita',date:'2025-08-21',excerpt:'A spiritual day by the sea and the towering Shiva.',content:'Murudeshwar blends devotion with coastal views...',image:'mur.jpg',tags:['temple','sunset'],dest:'Murudeshwar'},
+    {id:3,title:'Banavasi — History and Heritage',author:'Rahul',date:'2024-12-12',excerpt:'Walk the ancient lanes of Banavasi.',content:'Banavasi is the cradle of Kannada culture...',image:'ban.jpg',tags:['heritage'],dest:'Banavasi'},
+    {id:4,title:'Yana — The Rock Sculptures',author:'Priya',date:'2025-02-17',excerpt:'Limestone giants carved by nature.',content:'Yana offers dramatic karst formations...',image:'yana.jpg',tags:['trek','rock'],dest:'Yana'}
+  ],
+  destinations: [
+    {id:'Karwar',name:'Karwar',desc:'Coastal town with beaches, islands and relaxed vibes.',image:'kar.jpg',map:'https://www.google.com/maps?q=karwar&output=embed'},
+    {id:'Murudeshwar',name:'Murudeshwar',desc:'Famous for the towering Shiva statue and temple by the sea.',image:'mur.jpg',map:'https://www.google.com/maps?q=murudeshwar&output=embed'},
+    {id:'Banavasi',name:'Banavasi',desc:'Historic town with ancient temples and rich Kannada heritage.',image:'ban.jpg',map:'https://www.google.com/maps?q=banavasi&output=embed'},
+    {id:'Yana',name:'Yana',desc:'Limestone rock formations ideal for trekking and photography.',image:'yana.jpg',map:'https://www.google.com/maps?q=yana+karnataka&output=embed'}
+  ],
+  guides: [
+    {id:1,name:'Prakash Naik',bio:'Local naturalist & guide. Expert in island trails and beaches.',image:'',contact:''},
+    {id:2,name:'Anita Hegde',bio:'Heritage guide specializing in Banavasi and coastal history.',image:'',contact:''}
+  ]
+};
+
+// persist posts (demo)
+function saveDB(){ localStorage.setItem('nk_posts', JSON.stringify(DB.posts)); }
+
+// navigation
+const routes = [
+  {hash:'#home',label:'Home'},
+  {hash:'#destinations',label:'Destinations'},
+  {hash:'#explore',label:'Explore'},
+  {hash:'#guides',label:'Guides'},
+  {hash:'#gallery',label:'Gallery'},
+  {hash:'#contact',label:'Contact'}
+];
+function renderNav(){
+  const nav = document.getElementById('mainNav'); nav.innerHTML='';
+  routes.forEach(r=>{ const a = document.createElement('a'); a.href=r.hash; a.textContent=r.label; if(location.hash===r.hash || (!location.hash && r.hash==='#home')) a.classList.add('active'); nav.appendChild(a); });
+}
+window.addEventListener('hashchange', ()=>{ render(); renderNav(); });
+
+function qs(q,el=document){ return el.querySelector(q); }
+function qsa(q,el=document){ return Array.from(el.querySelectorAll(q)); }
+
+// routing & views
+function render(){
+  const root = document.getElementById('app'); root.innerHTML=''; const hash = location.hash.split('?')[0] || '#home';
+  if(hash==='#home') return homeView(root);
+  if(hash==='#destinations') return destView(root);
+  if(hash==='#explore') return blogView(root);
+  if(hash==='#guides') return guidesView(root);
+  if(hash==='#gallery') return galleryView(root);
+  if(hash==='#contact') return contactView(root);
+  // fallback
+  root.innerHTML = '<div class="center" style="padding:40px"><h3>Page not found</h3></div>';
+}
+
+// ---- Home ----
+function homeView(root){
+  const el = document.createElement('div'); el.className='fadein';
+  el.innerHTML = `
+    <div class="hero">
+      <div class="hero-card">
+        <h1>Explore Karwar & Uttara Kannada</h1>
+        <p class="muted">From tranquil beaches to ancient temples and dramatic rock formations — plan your next escape with local tips and stories.</p>
+
+        <div style="margin-top:16px" class="searchbar">
+          <input id="searchInput" placeholder="Search posts, destinations or tags...">
+          <button class="btn" id="searchBtn">Search</button>
+        </div>
+
+        <div class="h-title"><h3 style="margin:0;margin-top:18px">Featured</h3></div>
+        <div class="featured-grid">
+          <div class="card">
+            <img src="./kar.jpg" alt="Karwar">
+            <div class="card-body">
+              <h3>Karwar Beach</h3>
+              <div class="meta">Beaches • Islands • Seafood</div>
+              <p class="muted">${DB.destinations[0].desc}</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="./mur.jpg" alt="Murudeshwar">
+            <div class="card-body">
+              <h3>Murudeshwar</h3>
+              <div class="meta">Temple • Landmark • Sunset</div>
+              <p class="muted">${DB.destinations[1].desc}</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <aside class="hero-card">
+        <h3>Plan a Trip</h3>
+        <p class="muted">Quick links to guides, gallery and local contacts.</p>
+        <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
+          <a class="pill" href="#destinations">View Destinations</a>
+          <a class="pill" href="#explore">Read Blogs</a>
+          <a class="pill" href="#gallery">Photo Gallery</a>
+          <a class="pill" href="#guides">Book a Guide</a>
+        </div>
+        <div style="margin-top:16px">
+          <h4 class="muted">Local Tips</h4>
+          <ul class="muted">
+            <li>Best season: Oct — Feb</li>
+            <li>Try: Karwar fish curry & local sweets</li>
+            <li>Respect temple timings & local customs</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <section class="h-title">
+      <h3>Latest Stories</h3>
+      <div class="grid posts-list" id="recentList"></div>
+    </section>
+  `;
+  root.appendChild(el);
+  // populate posts
+  const container = el.querySelector('#recentList'); DB.posts.slice().reverse().forEach(p=>{ const d = document.createElement('div'); d.className='card post fadein'; d.innerHTML=`<img src="${p.image}" alt="${p.title}"><div class="card-body"><h4>${p.title}</h4><div class="meta">by ${p.author} • ${p.date} • <span class='muted'>${p.dest}</span></div><p class='muted'>${p.excerpt}</p><div style='margin-top:8px'><a href='#explore' data-id='${p.id}' class='readBtn'>Read</a></div></div>`; container.appendChild(d); });
+
+  // search handler
+  el.querySelector('#searchBtn').onclick = ()=>{ const q = el.querySelector('#searchInput').value.trim().toLowerCase(); if(!q) return alert('type something'); const results = DB.posts.filter(p=> (p.title+p.content+p.tags.join(' ')+p.dest).toLowerCase().includes(q)); showSearchResults(results); }
+  // read links
+  qsa('.readBtn', el).forEach(a=>{ a.onclick = (e)=>{ e.preventDefault(); const id = Number(a.dataset.id); openPost(id); } });
+}
+
+function showSearchResults(results){ location.hash = '#explore'; setTimeout(()=>{ const root = document.getElementById('app'); const list = qs('#postsContainer', root); list.innerHTML=''; if(!results.length) list.innerHTML='<div class="card"><p class="muted">No results</p></div>'; results.forEach(p=>{ const card = document.createElement('div'); card.className='card post'; card.innerHTML=`<img src="${p.image}"><div class='card-body'><h4>${p.title}</h4><div class='meta'>${p.author} • ${p.date}</div><p class='muted'>${p.excerpt}</p><div style='margin-top:8px'><a href='#explore' data-id='${p.id}' class='openP'>Open</a></div></div>`; list.appendChild(card); }); qsa('.openP', list).forEach(a=>a.onclick=(e)=>{ e.preventDefault(); openPost(Number(a.dataset.id)); }); },30);
+}
+
+function openPost(id){ const p = DB.posts.find(x=>x.id===id); if(!p) return alert('Post not found'); // render single post view
+  const root = document.getElementById('app'); root.innerHTML=''; const el = document.createElement('div'); el.className='fadein'; el.innerHTML = `<div class='card'><img src='${p.image}' style='width:100%;height:380px;object-fit:cover'><div class='card-body'><h2>${p.title}</h2><div class='meta'>by ${p.author} • ${p.date} • <span class='muted'>${p.dest}</span></div><p class='muted' style='margin-top:12px'>${p.content}</p><div style='margin-top:12px'><button class='btn' id='backBtn'>Back</button></div></div></div>`; root.appendChild(el); qs('#backBtn',el).onclick=()=>{ location.hash='#home'; render(); renderNav(); }
+}
+
+// ---- Destinations ----
+function destView(root){ const el = document.createElement('div'); el.innerHTML = `<h2>Destinations</h2><div class='grid' id='destGrid'></div>`; root.appendChild(el); const grid = qs('#destGrid',el); DB.destinations.forEach(d=>{ const c = document.createElement('div'); c.className='card'; c.innerHTML = `<img src='${d.image}' alt='${d.name}'><div class='card-body'><h3>${d.name}</h3><div class='meta'>${d.desc}</div><p class='muted' style='margin-top:8px'>Detailed guide, things to do and best times to visit.</p><div style='margin-top:10px'><a href='#' class='btn viewDest' data-id='${d.id}'>View Guide</a></div></div>`; grid.appendChild(c); }); qsa('.viewDest', grid).forEach(b=>b.onclick=(e)=>{ e.preventDefault(); showDestination(b.dataset.id); }); }
+
+function showDestination(id){ const d = DB.destinations.find(x=>x.id==id); if(!d) return alert('Not found'); const root = document.getElementById('app'); root.innerHTML=''; const el = document.createElement('div'); el.innerHTML = `<div class='card'><img src='${d.image}' style='width:100%;height:360px;object-fit:cover'><div class='card-body'><h2>${d.name}</h2><div class='meta'>${d.desc}</div><p class='muted' style='margin-top:12px'>This guide covers history, how to reach, what to see, where to eat and safety tips.</p></div></div>
+  <div style='display:grid;grid-template-columns:1fr 360px;gap:16px;margin-top:16px'>
+    <div>
+      <div class='card'><h3>What to do</h3><ul class='muted'><li>Relax at the beach</li><li>Boat trips to islands</li><li>Sunset viewpoints & photography</li></ul></div>
+      <div class='card' style='margin-top:12px'><h3>How to reach</h3><p class='muted'>Karwar is accessible by road and rail; the nearest airport is Dabolim (GOI) with road transfer. Local buses and taxis available.</p></div>
+      <div class='card' style='margin-top:12px'><h3>Local eats</h3><p class='muted'>Seafood specials, fish curry, and coastal Konkani cuisine. Try local sweet delicacies at markets.</p></div>
+    </div>
+    <aside>
+      <div class='card'><h4>Map</h4><iframe class='map-frame' src='${d.map}'></iframe></div>
+      <div class='card' style='margin-top:12px'><h4>Related posts</h4><div id='relPosts'></div></div>
+    </aside>
+  </div>`; root.appendChild(el);
+  const rel = qs('#relPosts',el); DB.posts.filter(p=>p.dest===d.name).forEach(p=>{ const div = document.createElement('div'); div.style.padding='8px 0'; div.innerHTML = `<a href='#' data-id='${p.id}' class='relLink'><strong>${p.title}</strong></a><div class='muted'>${p.date}</div>`; rel.appendChild(div); }); qsa('.relLink',el).forEach(a=>a.onclick=(e)=>{ e.preventDefault(); openPost(Number(a.dataset.id)); }); }
+
+// ---- Blog / Explore ----
+function blogView(root){ const el = document.createElement('div'); el.innerHTML = `<h2>Explore Posts</h2><div><select id='filterDest'><option value=''>All Destinations</option>${DB.destinations.map(d=>`<option value='${d.name}'>${d.name}</option>`).join('')}</select><input id='tagFilter' placeholder='Filter by tag (e.g., beach)'><button class='btn' id='applyFilters'>Apply</button></div><div class='grid' id='postsContainer' style='margin-top:12px'></div>`; root.appendChild(el); const list = qs('#postsContainer',el); function draw(listArr){ list.innerHTML=''; listArr.slice().reverse().forEach(p=>{ const c = document.createElement('div'); c.className='card'; c.innerHTML = `<img src='${p.image}'><div class='card-body'><h4>${p.title}</h4><div class='meta'>${p.author} • ${p.date} • <span class='muted'>${p.dest}</span></div><p class='muted'>${p.excerpt}</p><div style='margin-top:8px'><a href='#' data-id='${p.id}' class='openPost btn'>Read</a></div></div>`; list.appendChild(c); }); qsa('.openPost',list).forEach(a=>a.onclick=(e)=>{ e.preventDefault(); openPost(Number(a.dataset.id)); }); }
+  draw(DB.posts);
+  el.querySelector('#applyFilters').onclick = ()=>{ const dest = el.querySelector('#filterDest').value; const tag = el.querySelector('#tagFilter').value.trim().toLowerCase(); let res = DB.posts; if(dest) res = res.filter(p=>p.dest===dest); if(tag) res = res.filter(p=>p.tags.join(' ').includes(tag)); draw(res); }
+}
+
+// ---- Guides ----
+function guidesView(root){ const el = document.createElement('div'); el.innerHTML = `<h2>Local Guides</h2><div class='grid' id='guideGrid'></div>`; root.appendChild(el); const grid = qs('#guideGrid',el); DB.guides.forEach(g=>{ const c = document.createElement('div'); c.className='card'; c.innerHTML = `<div class='guide'><img src='${g.image}' alt='${g.name}'><div class='card-body'><h3>${g.name}</h3><div class='muted'>${g.bio}</div><div style='margin-top:8px'><a href='#' class='btn contactGuide' data-id='${g.id}'>Contact</a></div></div></div>`; grid.appendChild(c); }); qsa('.contactGuide',grid).forEach(b=>b.onclick=(e)=>{ e.preventDefault(); contactGuide(b.dataset.id); }); }
+
+function contactGuide(id){ const g = DB.guides.find(x=>x.id==id); if(!g) return; const root = document.getElementById('app'); root.innerHTML = `<div class='card'><div class='card-body'><h2>Contact ${g.name}</h2><div class='muted'>${g.bio}</div><form id='gform'><div style='margin-top:12px'><input name='name' placeholder='Your name' required></div><div style='margin-top:8px'><input name='email' placeholder='Email or phone'></div><div style='margin-top:8px'><textarea name='msg' rows='4' placeholder='Tell the guide about your plan'></textarea></div><div style='margin-top:12px'><button class='btn' type='submit'>Send Message</button> <button class='btn' id='backG' style='background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.04)'>Back</button></div></form></div></div>`; qs('#backG').onclick=()=>{ render(); renderNav(); };
+  qs('#gform').onsubmit=(e)=>{ e.preventDefault(); alert('Message sent to guide (demo). They will contact you via provided details.'); render(); renderNav(); } }
+
+// ---- Gallery ----
+function galleryView(root){ const el = document.createElement('div'); el.innerHTML = `<h2>Photo Gallery — Karwar & Uttara Kannada</h2><div class='gallery' id='galleryWrap'></div>`; root.appendChild(el); const wrap = qs('#galleryWrap',el); const imgs = DB.destinations.map(d=>d.image).concat(DB.posts.map(p=>p.image)); imgs.forEach(url=>{ const i = document.createElement('img'); i.src=url; i.onclick=()=>openLightbox(url); wrap.appendChild(i); }); }
+
+function openLightbox(src){ const lb = qs('#lightbox'); qs('#lightboxImg').src=src; lb.style.display='flex'; }
+function closeLightbox(e){ if(e.target.id==='lightbox' || e.target.id==='lightboxImg') { qs('#lightbox').style.display='none'; } }
+
+// ---- Contact ----
+function contactView(root){ const el = document.createElement('div'); el.innerHTML = `<h2>Contact & Info</h2><div class='grid'><div class='card'><h3>Get in touch</h3><p class='muted'>For partnerships, guide bookings or content contributions, write to <b>info@nammakarwar.in</b></p></div><div class='card'><h3>Important Info</h3><p class='muted'>Local emergency: 112 • Nearest airport: Dabolim (GOI) • Nearest major city: Mangalore</p></div></div></div>`; root.appendChild(el); }
+
+// init
+renderNav(); render();
+
+// lightweight UX helpers
+(function(){ // keyboard escape to close lightbox
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape') qs('#lightbox').style.display='none'; });
+})();
+</script>
+</body>
+</html>
+
